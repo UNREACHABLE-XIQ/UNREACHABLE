@@ -1,0 +1,39 @@
+name: Compile XIQ contract
+
+on:
+  push:
+    paths:
+      - "contracts/XIQ.sol"
+      - ".github/workflows/compile-xiq.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install exact Solidity compiler
+        run: npm install --no-save solc@0.8.20
+
+      - name: Compile XIQ
+        run: |
+          mkdir -p build
+          npx solcjs --version
+          npx solcjs --optimize --optimize-runs 200 --bin --abi --output-dir build contracts/XIQ.sol
+
+      - name: Upload compilation artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: xiq-solidity-0.8.20-build
+          path: build/
+          if-no-files-found: error
