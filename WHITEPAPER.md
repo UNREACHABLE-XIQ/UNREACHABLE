@@ -21,8 +21,8 @@ Project| UNREACHABLE
 Token Name| UNREACHABLE
 Ticker| XIQ
 Maximum Supply| 3,500,000
-Blockchain| TRON
-Token Standard| TRC-20
+Blockchain| BNB Smart Chain
+Token Standard| BEP-20
 Supply Model| Fixed maximum supply
 Additional Minting| Not intended
 Deployment Status| Not yet deployed
@@ -412,8 +412,8 @@ Parameter| Specification
 Project| UNREACHABLE
 Token| XIQ
 Maximum Supply| 3,500,000
-Network| TRON
-Standard| TRC-20
+Network| BNB Smart Chain
+Standard| BEP-20
 Supply Model| Fixed maximum supply
 Additional Minting| Not intended
 
