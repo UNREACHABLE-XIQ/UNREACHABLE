@@ -44,6 +44,7 @@ contract XIQSale {
     );
 
     constructor(address xiqAddress, address usdtAddress, address treasuryAddress) {
+        require(block.chainid == 56, "XIQSale: BNB Smart Chain mainnet only");
         require(xiqAddress != address(0), "XIQSale: zero XIQ");
         require(usdtAddress != address(0), "XIQSale: zero USDT");
         require(treasuryAddress != address(0), "XIQSale: zero treasury");
