@@ -1,97 +1,82 @@
-# UNREACHABLE Core 0.1
+# UNREACHABLE
 
-A first runnable prototype of a coordinator/worker distributed-computing system.
-It uses only the Python standard library.
+**Beyond the limits of a single machine.**
 
-## What it demonstrates
+UNREACHABLE is an early-stage, open research and engineering project exploring distributed computing, AI-assisted workload coordination, quantum-computing research workflows, and post-quantum security.
 
-- A coordinator splits a deterministic workload into tasks.
-- Worker processes request tasks and execute them.
-- Workers submit results with a SHA-256 integrity digest.
-- The coordinator independently recomputes each answer before accepting it.
-- Multiple workers can connect to one coordinator.
+## Current status — read this first
 
-**Important:** This is an educational LAN prototype, not a production network.
-It uses HTTP, has no TLS, persistent database, robust lease/heartbeat recovery,
-sandboxing, or production-grade identity management. Do not expose it to the
-public internet or run untrusted tasks. Use only computers and networks you
-control. The SHA-256 digest detects accidental changes; correctness is checked
-by independently recomputing this specific task.
+This repository contains an educational coordinator/worker prototype. It is **not** a production distributed-computing network.
 
-## Requirements
+Implemented in the current prototype:
+- A coordinator divides a deterministic `sum_squares` workload into chunks.
+- Worker processes request and execute those chunks.
+- Workers submit results with a SHA-256 digest.
+- The coordinator independently recomputes each result before accepting it.
 
-- Python 3.10 or newer
-- No third-party packages
+Not implemented yet:
+- AI model integration or AI-driven scheduling.
+- GPU execution or a public network of computing nodes.
+- Quantum hardware integration or production quantum simulation.
+- Persistent task storage, robust leases/heartbeats, sandboxing, TLS, production identity, or a production security model.
+- XIQ token contract, token minting, token distribution, payment, or exchange listing.
 
-## 1. Set a shared development token
+The project does not mine cryptocurrency and does not currently generate or distribute XIQ.
 
-Choose a long random token and set it on the coordinator and every worker.
+## Quick start
+
+Requirements: Python 3.10+, standard library only.
+
+Generate a strong random development secret and set it on the coordinator and every worker. Do not publish or commit this secret.
 
 Linux/macOS:
 ```bash
-export XIQ_NODE_TOKEN='replace-with-a-long-random-secret'
+export XIQ_NODE_TOKEN="$(python -c 'import secrets; print(secrets.token_urlsafe(48))')"
 ```
 
 Windows PowerShell:
 ```powershell
-$env:XIQ_NODE_TOKEN = "replace-with-a-long-random-secret"
+$env:XIQ_NODE_TOKEN = python -c "import secrets; print(secrets.token_urlsafe(48))"
 ```
 
-## 2. Start the coordinator
-
-On the computer acting as the coordinator:
+Start the coordinator (localhost only by default):
 ```bash
-python coordinator.py --host 0.0.0.0 --port 8765
+python coordinator.py
 ```
 
-Allow inbound TCP port 8765 only on your trusted private network.
-Find the coordinator's private LAN IP from that computer's network settings.
-
-## 3. Start one or more workers
-
-On each worker computer, set the same `XIQ_NODE_TOKEN`, then run:
+Start a worker in another terminal using the same secret:
 ```bash
-python worker.py --coordinator http://COORDINATOR_LAN_IP:8765
+python worker.py --coordinator http://127.0.0.1:8765
 ```
 
-Replace `COORDINATOR_LAN_IP` with the coordinator's private LAN IP.
-
-## 4. Submit a test workload
-
-Open a second terminal on the coordinator computer. Set the same token, then run:
-
-Linux/macOS:
+For a trusted private LAN experiment only, the coordinator can be explicitly bound to a private interface:
 ```bash
-curl -X POST http://127.0.0.1:8765/task \
-  -H "Authorization: Bearer $XIQ_NODE_TOKEN" \
-  -H "Content-Type: application/json" \
-  -d '{"start":0,"stop":1000000,"chunk_size":100000}'
+python coordinator.py --host 192.168.1.10 --port 8765
 ```
+Use the coordinator's private LAN address in the worker command. This prototype uses plain HTTP; **never expose it to the public internet**. See [SECURITY.md](SECURITY.md).
 
-Windows PowerShell:
-```powershell
-$headers = @{ Authorization = "Bearer $env:XIQ_NODE_TOKEN" }
-$body = '{"start":0,"stop":1000000,"chunk_size":100000}'
-Invoke-RestMethod -Uri http://127.0.0.1:8765/task -Method Post -Headers $headers -ContentType "application/json" -Body $body
-```
+## Development principles
 
-The coordinator console shows task requests and result submissions. Worker consoles
-show the tasks they execute. The coordinator verifies each result.
+1. Clearly distinguish implemented features from proposals.
+2. Publish reproducible benchmarks before making performance claims.
+3. Verify computational outputs using workload-appropriate methods; a hash alone proves data integrity, not mathematical correctness.
+4. Do not request or expose unnecessary personal or machine data from node operators.
+5. Do not claim quantum advantage, AI capability, production security, or cryptocurrency utility without working implementations and independent evidence.
 
-## Current limitations
+## XIQ token status
 
-- Only the `sum_squares` demonstration task is supported.
-- Task state is held in memory and is lost when the coordinator stops.
-- A worker crash after claiming a task can leave it marked as running until restart.
-- HTTP bearer-token authentication is not encrypted; use only on a trusted LAN.
-- No automatic node discovery, AI scheduler, GPU execution, quantum hardware, or token integration is implemented.
-- This prototype does not mine cryptocurrency or generate XIQ tokens.
+XIQ is a proposed digital asset, not a deployed token. The whitepaper currently describes a proposed maximum supply of 3,500,000 XIQ on TRON (TRC-20). No contract address is published in this repository, and no token sale, liquidity pool, exchange listing, or token utility is currently implemented. The supply and network remain proposals until a contract is deployed, independently verified, and publicly documented.
 
-## Next engineering steps
+A fixed supply does not guarantee price, demand, liquidity, or returns. Do not send funds to anyone claiming to sell official XIQ before the project publishes a verifiable contract address and complete sale terms.
 
-1. Add task leases and automatic re-queue after worker timeout.
-2. Add persistent task storage.
-3. Add TLS and per-node cryptographic identities.
-4. Add sandboxed, allow-listed task types.
-5. Add benchmarks and resource-aware scheduling.
-6. Add automated tests and reproducible performance reports.
+## Roadmap
+
+See [ROADMAP.md](ROADMAP.md), [TECHNICAL_ARCHITECTURE.md](TECHNICAL_ARCHITECTURE.md), [CORE_ENGINE.md](CORE_ENGINE.md), and [WHITEPAPER.md](WHITEPAPER.md). Roadmap items are intentions, not completed milestones or guaranteed delivery dates.
+
+## Contributing
+
+Contributions, issue reports, reproducible tests, and technical reviews are welcome. Please do not submit secrets, private keys, wallet seed phrases, or personal data.
+
+## Disclaimer
+
+UNREACHABLE is experimental research software. It is provided without warranties and is not intended for production, safety-critical, financial, or security-critical use. Nothing in this repository is an offer, guarantee, or promise of investment returns.
