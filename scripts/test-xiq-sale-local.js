@@ -70,7 +70,7 @@ async function main() {
   const errors = (output.errors || []).filter(e => e.severity === "error");
   if (errors.length) throw new Error(errors.map(e => e.formattedMessage).join("\n"));
 
-  const rawProvider = ganache.provider({ logging: { quiet: true } });
+  const rawProvider = ganache.provider({ chain: { chainId: 56 }, logging: { quiet: true } });
   try {
     const provider = new ethers.BrowserProvider(rawProvider);
     const deployer = await provider.getSigner(0);
