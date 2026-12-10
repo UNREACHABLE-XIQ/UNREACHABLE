@@ -60,22 +60,20 @@ returns trigger language plpgsql security definer set search_path = public
 as $$
 begin
   if new.status is distinct from old.status then
-    if new.status in ('approved','rejected') and old.status = 'pending' then
+    if old.status = 'pending' and new.status = 'approved' then
       new.reviewed_at := now();
-    elsif new.status = 'fulfilled' and old.status = 'approved' then
-      new.fulfilled_at := now();
-    elsif new.status = 'approved' and old.status = 'rejected' then
-      raise exception 'Rejected orders cannot be re-approved';
-    elsif new.status = 'fulfilled' and old.status <> 'approved' then
-      raise exception 'Only approved orders can be marked fulfilled';
-    elsif old.status = 'pending' and new.status = 'approved' then
       update public.xiq_inventory set available = available - new.amount, updated_at = now()
       where id = true and available >= new.amount;
       if not found then raise exception 'Not enough XIQ inventory available'; end if;
-    elsif old.status = 'approved' and new.status = 'rejected' then
-      update public.xiq_inventory set available = available + old.amount, updated_at = now();
+    elsif old.status = 'pending' and new.status = 'rejected' then
       new.reviewed_at := now();
-    elsif old.status not in ('pending','approved') then
+    elsif old.status = 'approved' and new.status = 'fulfilled' then
+      new.fulfilled_at := now();
+    elsif old.status = 'approved' and new.status = 'rejected' then
+      new.reviewed_at := now();
+      update public.xiq_inventory set available = available + old.amount, updated_at = now()
+      where id = true;
+    else
       raise exception 'Invalid order status transition';
     end if;
   end if;
