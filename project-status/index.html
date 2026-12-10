@@ -31,6 +31,12 @@
 <article class="card"><h3>Result verification</h3><p>Hash-based integrity checks and independent recomputation are used in the current demonstration workflow.</p></article>
 <article class="card"><h3>Open development</h3><p>Technical documentation, source code and research notes are available through the project's public repository.</p></article>
 </div>
+<h2>Implementation status</h2>
+<div class="grid">
+<article class="card"><h3>Implemented in the current prototype</h3><ul><li>Python coordinator divides a deterministic workload into tasks.</li><li>Worker processes request and execute assigned tasks.</li><li>Workers return results with a SHA-256 integrity digest.</li><li>The coordinator independently recomputes results before accepting them.</li><li>Multiple workers can connect on a trusted local network.</li></ul><span class="pill">Core 0.1 educational prototype</span></article>
+<article class="card"><h3>Next engineering steps</h3><ul><li>Task leases and automatic re-queue after worker timeouts.</li><li>Persistent task storage.</li><li>TLS and per-node cryptographic identities.</li><li>Sandboxed, allow-listed task types.</li><li>Benchmarks and resource-aware scheduling.</li></ul><span class="pill">Planned development</span></article>
+<article class="card"><h3>Research and future directions</h3><ul><li>AI-assisted scheduling and orchestration.</li><li>GPU and high-performance computing integration.</li><li>Public node participation and network scaling.</li><li>Quantum simulation and quantum-hardware integration.</li><li>Post-quantum cryptography and advanced security research.</li></ul><span class="pill">Research / future roadmap</span></article>
+</div>
 <h2>Development roadmap</h2>
 <p class="muted">The roadmap describes planned development priorities. Milestones will be updated as implementation and testing progress.</p>
 <div class="grid">
