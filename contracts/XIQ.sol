@@ -3,12 +3,10 @@ pragma solidity ^0.8.20;
 
 /**
  * @title XIQ
- * @notice Fixed-supply TRC-20-compatible token.
- * @dev Mints the entire supply exactly once in the constructor to the
- *      treasury address. There is deliberately no mint, owner, pause,
- *      blacklist, upgrade, or administrative supply-change function.
- *
- *      Review and test this contract on a TRON test network before mainnet.
+ * @notice Fixed-supply ERC-20-style token for EVM networks.
+ * @dev Creates the full 3,500,000 XIQ supply once and assigns it to treasury.
+ *      There is no mint, owner, pause, blacklist, upgrade, or administrative
+ *      supply-change function. Review and test before mainnet deployment.
  */
 contract XIQ {
     string public constant name = "XIQ";
