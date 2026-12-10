@@ -1,3 +1,5 @@
+> **Implementation status (10 December 2026):** This document describes a research direction and proposed architecture, not a completed product. The only currently implemented system is the educational Python coordinator/worker prototype described in README.md. AI scheduling, GPU compute, quantum hardware integration, post-quantum security features, a public node network, and token functionality are not implemented in this release. XIQ has no deployed contract address and is not currently available for purchase or trading. Proposed token parameters are not on-chain facts and remain subject to change until deployment and independent verification.
+
 UNREACHABLE
 
 WHITEPAPER — VERSION 2.0
