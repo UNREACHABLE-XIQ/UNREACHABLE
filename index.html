@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UNREACHABLE — Distributed Computing Research & XIQ Project</title>
+  <meta name="description" content="UNREACHABLE is an open-source distributed-computing research project exploring coordinator-worker task execution, resource-aware scheduling, and future AI-assisted compute orchestration.">
+  <meta name="keywords" content="UNREACHABLE, XIQ, distributed computing, volunteer computing, coordinator worker architecture, Python compute prototype, AI compute research, open source">
+  <meta name="robots" content="index,follow">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="UNREACHABLE — Distributed Computing Research">
+  <meta property="og:description" content="An early-stage open-source coordinator/worker computing prototype. Transparent engineering status, roadmap, and research documents.">
+  <meta property="og:url" content="https://github.com/UNREACHABLE-XIQ/UNREACHABLE">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#080b12">
+  <style>
+    :root{color-scheme:dark;--bg:#080b12;--panel:#101827;--line:#26344a;--text:#edf3ff;--muted:#a7b4c9;--accent:#8be9fd;--warn:#ffd479}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#17253b 0,transparent 45%),var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif}
+    a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:980px;margin:auto;padding:28px 22px 70px}
+    header{display:flex;justify-content:space-between;gap:18px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0 22px}
+    .brand{font-weight:800;letter-spacing:.16em}.tag{color:var(--muted);font-size:.88rem}
+    .hero{padding:76px 0 48px}.eyebrow{color:var(--accent);letter-spacing:.18em;text-transform:uppercase;font-size:.78rem;font-weight:700}
+    h1{font-size:clamp(2.7rem,8vw,5.4rem);line-height:1.02;letter-spacing:-.055em;margin:14px 0 22px}
+    .lead{font-size:1.2rem;color:#c4d0e2;max-width:720px}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+    .btn{display:inline-block;padding:11px 17px;border:1px solid var(--line);border-radius:8px;background:#132238;font-weight:650}.btn.primary{background:var(--accent);color:#071018;border-color:var(--accent)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:22px 0 38px}
+    .card{background:linear-gradient(145deg,#121d2d,#0c1421);border:1px solid var(--line);border-radius:12px;padding:20px}
+    h2{font-size:1.65rem;letter-spacing:-.025em;margin:42px 0 12px}h3{margin:0 0 8px}.muted{color:var(--muted)}
+    .notice{border:1px solid #755c2c;background:#241d10;color:#f4dfb4;padding:18px;border-radius:10px;margin:26px 0}
+    ul{padding-left:22px}li{margin:7px 0}footer{border-top:1px solid var(--line);margin-top:50px;padding-top:20px;color:var(--muted);font-size:.9rem}
+    code{color:var(--accent)}@media(max-width:560px){header{align-items:flex-start;flex-direction:column}.hero{padding-top:52px}}
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"SoftwareSourceCode",
+    "name":"UNREACHABLE",
+    "description":"An early-stage open-source Python coordinator-worker distributed-computing prototype.",
+    "codeRepository":"https://github.com/UNREACHABLE-XIQ/UNREACHABLE",
+    "programmingLanguage":"Python",
+    "runtimePlatform":"Python 3.10+",
+    "license":"https://opensource.org/licenses/MIT"
+  }
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header><div class="brand">UNREACHABLE <span class="tag">/ XIQ RESEARCH</span></div><div class="tag">Open-source · Experimental · In development</div></header>
+    <main>
+      <section class="hero">
+        <div class="eyebrow">Distributed computing research</div>
+        <h1>Compute beyond<br>one machine.</h1>
+        <p class="lead">UNREACHABLE explores a coordinator-worker architecture for distributing computational tasks across multiple computers, with a long-term research direction toward resource-aware and AI-assisted orchestration.</p>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/UNREACHABLE-XIQ/UNREACHABLE">Explore the source code</a>
+          <a class="btn" href="https://github.com/UNREACHABLE-XIQ/UNREACHABLE/blob/main/WHITEPAPER.md">Read the research paper</a>
+          <a class="btn" href="https://github.com/UNREACHABLE-XIQ/UNREACHABLE/blob/main/ROADMAP.md">View the roadmap</a>
+        </div>
+      </section>
+      <div class="grid">
+        <article class="card"><h3>Core 0.1 prototype</h3><p class="muted">A Python coordinator and worker demonstration that divides a deterministic task, distributes chunks, and independently checks returned results.</p></article>
+        <article class="card"><h3>Research direction</h3><p class="muted">Future work may investigate persistent task queues, secure node identity, sandboxing, benchmarks, and resource-aware scheduling.</p></article>
+        <article class="card"><h3>Open development</h3><p class="muted">Source code, technical notes, roadmap, and limitations are published for inspection and community feedback.</p></article>
+      </div>
+      <div class="notice"><strong>Current status — read before participating:</strong> This is an educational prototype for trusted private-LAN experiments, not a production public network. AI scheduling, GPU execution, quantum integrations, public node onboarding, and blockchain functionality are not implemented. The proposed XIQ token has not been deployed; there is no active token sale, liquidity pool, exchange listing, or live purchase contract. No funds should be sent.</div>
+      <h2>What works today</h2>
+      <ul>
+        <li>A coordinator splits a deterministic workload into tasks.</li>
+        <li>Worker processes request tasks and return results.</li>
+        <li>The coordinator independently recomputes the demonstration result before accepting it.</li>
+        <li>Multiple workers can connect to one coordinator on a trusted network.</li>
+      </ul>
+      <h2>Explore the project</h2>
+      <div class="grid">
+        <article class="card"><h3><a href="https://github.com/UNREACHABLE-XIQ/UNREACHABLE/blob/main/TECHNICAL_ARCHITECTURE.md">Technical architecture</a></h3><p class="muted">Current design and system boundaries.</p></article>
+        <article class="card"><h3><a href="https://github.com/UNREACHABLE-XIQ/UNREACHABLE/blob/main/CORE_ENGINE.md">Core engine</a></h3><p class="muted">Implementation notes for the prototype.</p></article>
+        <article class="card"><h3><a href="https://github.com/UNREACHABLE-XIQ/UNREACHABLE/blob/main/WHITEPAPER.md">Whitepaper</a></h3><p class="muted">Research proposal and disclosed limitations.</p></article>
+      </div>
+      <h2>Contribute</h2>
+      <p class="muted">Review the code, reproduce the local demonstration, report issues, and propose measurable engineering improvements through the public repository.</p>
+      <p><a href="https://github.com/UNREACHABLE-XIQ/UNREACHABLE/issues">Open issues</a> · <a href="https://github.com/UNREACHABLE-XIQ/UNREACHABLE">GitHub repository</a></p>
+    </main>
+    <footer>UNREACHABLE is experimental open-source software. Research proposals and future milestones are not claims of completed functionality or investment promises.</footer>
+  </div>
+</body>
+</html>
