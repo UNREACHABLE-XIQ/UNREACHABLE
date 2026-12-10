@@ -4,7 +4,7 @@ import argparse, hashlib, json, os, time
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 
-TOKEN = os.environ.get("XIQ_NODE_TOKEN", "change-this-development-token")
+TOKEN = os.environ.get("XIQ_NODE_TOKEN")
 
 def request(url, method="GET", data=None):
     body = None if data is None else json.dumps(data).encode()
@@ -36,7 +36,11 @@ def main():
     p.add_argument("--coordinator", required=True, help="Example: http://192.168.1.10:8765")
     p.add_argument("--poll", type=float, default=2.0)
     args = p.parse_args()
+    if not TOKEN or len(TOKEN) < 32:
+        p.error("Set XIQ_NODE_TOKEN to the same random secret of at least 32 characters used by the coordinator.")
     base = args.coordinator.rstrip("/")
+    if base.startswith("http://") and not any(host in base for host in ("127.0.0.1", "localhost", "192.168.", "10.", "172.16.", "172.17.", "172.18.", "172.19.", "172.20.", "172.21.", "172.22.", "172.23.", "172.24.", "172.25.", "172.26.", "172.27.", "172.28.", "172.29.", "172.30.", "172.31.")):
+        p.error("Plain HTTP is allowed only for localhost or a private LAN address. Use HTTPS for other networks.")
     print("UNREACHABLE worker started; waiting for tasks.")
     while True:
         try:
