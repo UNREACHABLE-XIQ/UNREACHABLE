@@ -26,6 +26,11 @@ body{background-color:#050914;background-image:radial-gradient(ellipse at 50% -1
 h1{background:linear-gradient(100deg,#f4f7ff 12%,#9cefe5 55%,#a9a6ff 92%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 35px rgba(102,199,220,.08)}.eyebrow{color:#73e6d5}.hero:after{border-color:rgba(110,185,219,.18);background:linear-gradient(120deg,rgba(20,39,70,.46),rgba(10,15,31,.12));box-shadow:0 0 90px rgba(65,120,210,.12)}
 .card{background:linear-gradient(145deg,rgba(20,34,59,.94),rgba(9,16,31,.96));border-color:rgba(117,151,202,.2);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}.card:hover{transform:translateY(-3px);border-color:rgba(101,230,209,.42);box-shadow:0 16px 42px rgba(0,0,0,.24)}.token{background:linear-gradient(125deg,rgba(24,54,79,.96),rgba(18,23,49,.97));border-color:rgba(101,230,209,.34)}.btn{border-radius:10px;background:rgba(23,39,65,.9);border-color:rgba(120,160,205,.3);transition:all .2s ease}.btn:hover{border-color:rgba(101,230,209,.65);text-decoration:none;transform:translateY(-2px)}.buy-cta{display:inline-block;padding:13px 27px;background:linear-gradient(105deg,#54dfc9,#8d91ff);border:0;border-radius:10px;color:#07121d;font-size:1.12rem;font-weight:950;box-shadow:0 8px 28px rgba(69,214,198,.16)}.hero-art{border-color:rgba(117,168,224,.25);background:radial-gradient(ellipse at center,rgba(28,76,108,.42),rgba(7,13,25,.68));box-shadow:inset 0 0 55px rgba(59,173,195,.1),0 18px 65px rgba(0,0,0,.28)}
 @media(max-width:560px){header{margin:0 -22px}.top-nav{gap:10px}.top-buy{padding:9px 16px}}
+
+/* XIQ alien-robot mascot watermark */
+body{position:relative;isolation:isolate}
+body:before{content:"";position:fixed;z-index:-1;pointer-events:none;left:1.5vw;top:50%;width:min(43vw,560px);height:min(88vh,760px);transform:translateY(-43%);background:url('../xiq-mascot.svg') center/contain no-repeat;opacity:.075;filter:saturate(.9);}
+@media(max-width:700px){body:before{left:-16vw;top:54%;width:82vw;height:65vh;opacity:.045}}
 </style></head><body><div class="wrap">
 <header><a class="brand" href="./">UNREACHABLE / XIQ</a><nav class="top-nav"><a class="top-buy" href="./buy.html">خرید و فروش</a><a class="tag" href="../">English</a></nav></header><main>
 <div class="eyebrow">هوش مصنوعی · پردازش توزیع‌شده · فناوری کوانتوم</div>
