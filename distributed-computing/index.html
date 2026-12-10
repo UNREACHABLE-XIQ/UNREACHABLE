@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Distributed Computing Research | UNREACHABLE</title>
+<meta name="description" content="Learn about UNREACHABLE's open-source Python coordinator-worker prototype, distributed task execution, result checking, system design, and development roadmap.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://unreachable-xiq.github.io/UNREACHABLE/distributed-computing/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Distributed Computing Research | UNREACHABLE">
+<meta property="og:description" content="Learn about UNREACHABLE's open-source Python coordinator-worker prototype, distributed task execution, result checking, system design, and development roadmap.">
+<meta property="og:url" content="https://unreachable-xiq.github.io/UNREACHABLE/distributed-computing/">
+<meta name="theme-color" content="#080b12">
+<style>
+:root{color-scheme:dark;--bg:#080b12;--panel:#101827;--line:#26344a;--text:#edf3ff;--muted:#a7b4c9;--accent:#8be9fd;--warn:#f4dfb4}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#17253b 0,transparent 45%),var(--bg);color:var(--text);font:16px/1.7 system-ui,-apple-system,Segoe UI,sans-serif}.wrap{max-width:900px;margin:auto;padding:26px 22px 70px}header,footer{border-bottom:1px solid var(--line);padding:10px 0 20px}.brand{font-weight:800;letter-spacing:.15em}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}.eyebrow{color:var(--accent);text-transform:uppercase;letter-spacing:.15em;font-size:.78rem;font-weight:700;margin-top:54px}h1{font-size:clamp(2.3rem,7vw,4.5rem);line-height:1.08;letter-spacing:-.045em;margin:12px 0 18px}h2{font-size:1.55rem;margin:38px 0 10px;letter-spacing:-.02em}h3{margin-bottom:5px}.lead{font-size:1.18rem;color:#c4d0e2}.muted{color:var(--muted)}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin:18px 0}.notice{border:1px solid #755c2c;background:#241d10;color:var(--warn);padding:16px;border-radius:10px;margin:24px 0}li{margin:8px 0}.links{display:flex;gap:18px;flex-wrap:wrap;margin:24px 0}footer{border-top:1px solid var(--line);border-bottom:0;margin-top:45px;color:var(--muted);font-size:.9rem}
+</style>
+</head>
+<body><div class="wrap">
+<header><a class="brand" href="../">UNREACHABLE <span class="muted">/ XIQ RESEARCH</span></a></header>
+<main><div class="eyebrow">Open-source systems · Python prototype</div>
+<h1>Distributed computing: coordinating work across multiple machines</h1>
+<p class="lead">Distributed computing divides suitable computational work among connected computers. UNREACHABLE is an early-stage open-source project exploring a coordinator-worker design, where a coordinator assigns tasks and workers return results for checking.</p>
+<div class="notice"><strong>Current status:</strong> The available release is an educational prototype intended for trusted private-LAN experiments. It is not a public compute marketplace or production network. Do not expose it to the public internet or run untrusted tasks.</div>
+<h2>How coordinator-worker computing works</h2>
+<p>A coordinator receives a workload, divides it into smaller tasks, and makes those tasks available to worker processes. Workers request tasks, execute them, and submit results. The coordinator then checks whether each result is acceptable before assembling the overall output.</p>
+<ol><li><strong>Submit:</strong> a client sends a supported workload to the coordinator.</li><li><strong>Divide:</strong> the coordinator splits the workload into task chunks.</li><li><strong>Assign:</strong> worker processes request available tasks.</li><li><strong>Execute:</strong> workers calculate their assigned chunks.</li><li><strong>Return:</strong> workers submit results and integrity information.</li><li><strong>Verify:</strong> the coordinator independently recomputes the demonstration result.</li></ol>
+<h2>What the prototype demonstrates</h2>
+<ul><li>Python coordinator and worker processes.</li><li>Distribution of a deterministic <code>sum_squares</code> calculation.</li><li>Multiple workers connecting to one coordinator on a trusted network.</li><li>SHA-256 integrity digests and independent recomputation for this specific task.</li></ul>
+<p>A hash can help detect changed data, but it does not prove that an arbitrary computation is mathematically correct. Verification must be designed for each workload.</p>
+<h2>Known limitations</h2>
+<p>The current prototype uses HTTP and in-memory task state. It does not include TLS, persistent storage, robust task leases and recovery, production-grade node identity, sandboxing, automatic node discovery, GPU execution, or a public node network. It supports only the documented demonstration task. Operators should use only machines and networks they control.</p>
+<h2>What comes next?</h2>
+<p>Engineering priorities include task leases and re-queuing after worker timeouts, persistent task storage, encrypted communication, cryptographic node identities, sandboxed allow-listed workloads, automated tests, and reproducible performance benchmarks. Resource-aware scheduling and AI-assisted orchestration are later research goals, not current features.</p>
+<h2>When does distribution help?</h2>
+<p>Workloads with many independent tasks can sometimes benefit from multiple machines. Tasks with strong dependencies, large communication requirements, or small computational workloads may become slower when distributed. A credible system must compare distributed execution with a suitable single-machine baseline and publish the overhead as well as the gains.</p>
+<div class="card"><h3>Try the documented prototype</h3><p>Read the setup instructions and safety limitations in the <a href="https://github.com/UNREACHABLE-XIQ/UNREACHABLE/blob/main/README.md">repository README</a>. Review the <a href="https://github.com/UNREACHABLE-XIQ/UNREACHABLE/blob/main/TECHNICAL_ARCHITECTURE.md">technical architecture</a> and <a href="https://github.com/UNREACHABLE-XIQ/UNREACHABLE/blob/main/ROADMAP.md">development roadmap</a>.</p></div>
+<p class="muted">Keywords: distributed computing, coordinator worker architecture, Python distributed computing, task scheduling, open-source compute prototype.</p></main>
+<footer>UNREACHABLE is an early-stage open-source research project. Proposed capabilities are not completed features. <a href="../">Project home</a> · <a href="https://github.com/UNREACHABLE-XIQ/UNREACHABLE">Source code</a></footer>
+</div></body></html>
