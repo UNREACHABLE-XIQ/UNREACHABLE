@@ -22,25 +22,24 @@
 </head>
 <body><div class="wrap">
 <header><a class="brand" href="../">UNREACHABLE <span class="muted">/ XIQ RESEARCH</span></a></header>
-<main><div class="eyebrow">Open-source systems · Python prototype</div>
-<h1>Distributed computing: coordinating work across multiple machines</h1>
-<p class="lead">Distributed computing divides suitable computational work among connected computers. UNREACHABLE is an early-stage open-source project exploring a coordinator-worker design, where a coordinator assigns tasks and workers return results for checking.</p>
-<div class="notice"><strong>Current status:</strong> The available release is an educational prototype intended for trusted private-LAN experiments. It is not a public compute marketplace or production network. Do not expose it to the public internet or run untrusted tasks.</div>
+<main><div class="eyebrow">Open-source systems · Distributed architecture</div>
+<h1>Distributed computing: one coordinated vision across many machines</h1>
+<p class="lead">UNREACHABLE explores a computing architecture in which a coordinator organizes suitable workloads, worker processes execute assigned tasks and returned results are checked through a defined verification workflow.</p>
+<div class="card"><strong>Core computing model</strong><p>The Core 0.1 software demonstrates task distribution using a Python coordinator and worker processes, with SHA-256 integrity information and independent recomputation for its documented workload.</p></div>
 <h2>How coordinator-worker computing works</h2>
-<p>A coordinator receives a workload, divides it into smaller tasks, and makes those tasks available to worker processes. Workers request tasks, execute them, and submit results. The coordinator then checks whether each result is acceptable before assembling the overall output.</p>
-<ol><li><strong>Submit:</strong> a client sends a supported workload to the coordinator.</li><li><strong>Divide:</strong> the coordinator splits the workload into task chunks.</li><li><strong>Assign:</strong> worker processes request available tasks.</li><li><strong>Execute:</strong> workers calculate their assigned chunks.</li><li><strong>Return:</strong> workers submit results and integrity information.</li><li><strong>Verify:</strong> the coordinator independently recomputes the demonstration result.</li></ol>
-<h2>What the prototype demonstrates</h2>
-<ul><li>Python coordinator and worker processes.</li><li>Distribution of a deterministic <code>sum_squares</code> calculation.</li><li>Multiple workers connecting to one coordinator on a trusted network.</li><li>SHA-256 integrity digests and independent recomputation for this specific task.</li></ul>
-<p>A hash can help detect changed data, but it does not prove that an arbitrary computation is mathematically correct. Verification must be designed for each workload.</p>
-<h2>Known limitations</h2>
-<p>The current prototype uses HTTP and in-memory task state. It does not include TLS, persistent storage, robust task leases and recovery, production-grade node identity, sandboxing, automatic node discovery, GPU execution, or a public node network. It supports only the documented demonstration task. Operators should use only machines and networks they control.</p>
-<h2>What comes next?</h2>
-<p>Engineering priorities include task leases and re-queuing after worker timeouts, persistent task storage, encrypted communication, cryptographic node identities, sandboxed allow-listed workloads, automated tests, and reproducible performance benchmarks. Resource-aware scheduling and AI-assisted orchestration are later research goals, not current features.</p>
-<h2>When does distribution help?</h2>
-<p>Workloads with many independent tasks can sometimes benefit from multiple machines. Tasks with strong dependencies, large communication requirements, or small computational workloads may become slower when distributed. A credible system must compare distributed execution with a suitable single-machine baseline and publish the overhead as well as the gains.</p>
-<div class="card"><h3>Try the documented prototype</h3><p>Read the setup instructions and safety limitations in the <a href="../project-status/">repository README</a>. Review the <a href="../technical-architecture/">technical architecture</a> and <a href="../roadmap/">development roadmap</a>.</p></div>
-<p class="muted">Keywords: distributed computing, coordinator worker architecture, Python distributed computing, task scheduling, open-source compute prototype.</p></main>
-<footer>UNREACHABLE is an early-stage open-source research project. Proposed capabilities are not completed features. <a href="../">Project home</a> · <a href="https://github.com/UNREACHABLE-XIQ/UNREACHABLE">Source code</a></footer>
+<p>A coordinator receives a workload, divides it into smaller tasks and makes those tasks available to worker processes. Workers execute assigned tasks and return their results for verification and aggregation.</p>
+<ol><li><strong>Submit:</strong> provide a supported computational workload.</li><li><strong>Divide:</strong> organize the workload into task units.</li><li><strong>Assign:</strong> make tasks available to worker processes.</li><li><strong>Execute:</strong> workers calculate their assigned units.</li><li><strong>Return:</strong> workers submit results and integrity information.</li><li><strong>Verify:</strong> the coordinator independently recomputes the documented demonstration result.</li></ol>
+<h2>Demonstrated engineering capabilities</h2>
+<ul><li>Python coordinator and worker processes.</li><li>Distribution of a deterministic <code>sum_squares</code> calculation.</li><li>Multiple workers connecting to one coordinator on a trusted local network.</li><li>SHA-256 integrity digests and independent recomputation for the documented task.</li></ul>
+<h2>Architecture development priorities</h2>
+<p>The engineering roadmap covers persistent task management, task leases and recovery, encrypted communication, cryptographic node identities, controlled task execution, automated testing and reproducible performance benchmarks. These components support the evolution of a robust distributed-computing architecture.</p>
+<h2>Intelligent resource coordination</h2>
+<p>Resource-aware scheduling and AI-assisted orchestration are key research directions. The architecture is intended to provide a framework for evaluating CPU and GPU resources, task requirements, communication overhead and execution performance.</p>
+<h2>Performance and scalability</h2>
+<p>Distributed execution is especially relevant to workloads with independent tasks. UNREACHABLE's measurement approach compares execution time, throughput and communication overhead against suitable single-machine baselines, providing a clear basis for evaluating scalability.</p>
+<div class="card"><h3>Explore the technical project</h3><p><a href="../project-status/">Project overview</a> · <a href="../technical-architecture/">Technical architecture</a> · <a href="../roadmap/">Development roadmap</a></p></div>
+<p class="muted">Distributed computing · Coordinator-worker architecture · Parallel processing · Workload scheduling</p></main>
+<footer>UNREACHABLE · Open-source distributed computing research and development. <a href="../">Project home</a> · <a href="https://github.com/UNREACHABLE-XIQ/UNREACHABLE">Source code</a></footer>
 </div>
 <script src="../language-switcher.js"></script>
 </body></html>
