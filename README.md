@@ -1,22 +1,31 @@
-# UNREACHABLE Core 0.1
+# UNREACHABLE — Distributed Computing Research Prototype
 
-A first runnable prototype of a coordinator/worker distributed-computing system.
-It uses only the Python standard library.
+**UNREACHABLE** is an early-stage open-source project exploring a distributed-computing architecture in which multiple worker computers can receive, process, and return computational tasks to a coordinator. The project’s long-term research direction includes resource-aware scheduling and potential AI-assisted orchestration.
 
-## What it demonstrates
+- **Project:** UNREACHABLE
+- **Ticker concept:** XIQ (proposed; no token has been deployed)
+- **Current software status:** Core 0.1 educational prototype
+- **Primary language:** Python
+- **Repository:** https://github.com/UNREACHABLE-XIQ/UNREACHABLE
 
-- A coordinator splits a deterministic workload into tasks.
+> **Status and risk notice:** This repository contains an experimental LAN prototype, not a production distributed-computing network. AI scheduling, GPU workloads, quantum-computing integrations, public node participation, token utilities, and blockchain deployment are future research or planning items; they are not implemented in this release. No XIQ token contract, public sale, liquidity pool, or exchange listing is currently live. Do not send funds or treat any proposed token price or allocation as an active offer.
+
+## What the current prototype demonstrates
+
+- A coordinator divides a deterministic workload into tasks.
 - Worker processes request tasks and execute them.
 - Workers submit results with a SHA-256 integrity digest.
 - The coordinator independently recomputes each answer before accepting it.
 - Multiple workers can connect to one coordinator.
 
-**Important:** This is an educational LAN prototype, not a production network.
-It uses HTTP, has no TLS, persistent database, robust lease/heartbeat recovery,
-sandboxing, or production-grade identity management. Do not expose it to the
-public internet or run untrusted tasks. Use only computers and networks you
-control. The SHA-256 digest detects accidental changes; correctness is checked
-by independently recomputing this specific task.
+**Important:** This is an educational LAN prototype, not a production network. It uses HTTP, has no TLS, persistent database, robust lease/heartbeat recovery, sandboxing, or production-grade identity management. Do not expose it to the public internet or run untrusted tasks. Use only computers and networks you control. The SHA-256 digest detects accidental changes; correctness is checked by independently recomputing this specific task.
+
+## Documentation
+
+- [Technical architecture](TECHNICAL_ARCHITECTURE.md)
+- [Core engine notes](CORE_ENGINE.md)
+- [Project roadmap](ROADMAP.md)
+- [Research whitepaper](WHITEPAPER.md)
 
 ## Requirements
 
@@ -44,8 +53,7 @@ On the computer acting as the coordinator:
 python coordinator.py --host 0.0.0.0 --port 8765
 ```
 
-Allow inbound TCP port 8765 only on your trusted private network.
-Find the coordinator's private LAN IP from that computer's network settings.
+Allow inbound TCP port 8765 only on your trusted private network. Find the coordinator's private LAN IP from that computer's network settings.
 
 ## 3. Start one or more workers
 
@@ -75,8 +83,7 @@ $body = '{"start":0,"stop":1000000,"chunk_size":100000}'
 Invoke-RestMethod -Uri http://127.0.0.1:8765/task -Method Post -Headers $headers -ContentType "application/json" -Body $body
 ```
 
-The coordinator console shows task requests and result submissions. Worker consoles
-show the tasks they execute. The coordinator verifies each result.
+The coordinator console shows task requests and result submissions. Worker consoles show the tasks they execute. The coordinator verifies each result.
 
 ## Current limitations
 
