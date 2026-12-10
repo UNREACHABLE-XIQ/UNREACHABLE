@@ -1,106 +1,54 @@
 <!doctype html>
 <html lang="en">
 <head>
-    <meta name="google-site-verification" content="RaEeKI8-pkcX0cQ36m_EuV9jX34BNbcFeIFAx0S7SI8" />
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="canonical" href="https://unreachable-xiq.github.io/UNREACHABLE/">
-  <title>UNREACHABLE — Distributed Computing Research & XIQ Project</title>
-  <meta name="description" content="UNREACHABLE is an open-source distributed-computing research project exploring coordinator-worker task execution, resource-aware scheduling, and future AI-assisted compute orchestration.">
-  <meta name="keywords" content="UNREACHABLE, XIQ, distributed computing, AI-assisted computing research, quantum computing research, coordinator worker architecture, Python distributed computing, open source">
-  <meta name="robots" content="index,follow">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="UNREACHABLE — Distributed Computing Research">
-  <meta property="og:description" content="An early-stage open-source coordinator/worker computing prototype. Transparent engineering status, roadmap, and research documents.">
-  <meta property="og:url" content="https://unreachable-xiq.github.io/UNREACHABLE/">
-  <meta name="twitter:card" content="summary">
-  <meta name="theme-color" content="#080b12">
-  <style>
-    :root{color-scheme:dark;--bg:#080b12;--panel:#101827;--line:#26344a;--text:#edf3ff;--muted:#a7b4c9;--accent:#8be9fd;--warn:#ffd479}
-    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#17253b 0,transparent 45%),var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif}
-    a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:980px;margin:auto;padding:28px 22px 70px}
-    header{display:flex;justify-content:space-between;gap:18px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0 22px}
-    .brand{font-weight:800;letter-spacing:.16em}.tag{color:var(--muted);font-size:.88rem}
-    .hero{padding:76px 0 48px}.eyebrow{color:var(--accent);letter-spacing:.18em;text-transform:uppercase;font-size:.78rem;font-weight:700}
-    h1{font-size:clamp(2.7rem,8vw,5.4rem);line-height:1.02;letter-spacing:-.055em;margin:14px 0 22px}
-    .lead{font-size:1.2rem;color:#c4d0e2;max-width:720px}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-    .btn{display:inline-block;padding:11px 17px;border:1px solid var(--line);border-radius:8px;background:#132238;font-weight:650}.btn.primary{background:var(--accent);color:#071018;border-color:var(--accent)}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:22px 0 38px}
-    .card{background:linear-gradient(145deg,#121d2d,#0c1421);border:1px solid var(--line);border-radius:12px;padding:20px}
-    h2{font-size:1.65rem;letter-spacing:-.025em;margin:42px 0 12px}h3{margin:0 0 8px}.muted{color:var(--muted)}
-    .notice{border:1px solid #755c2c;background:#241d10;color:#f4dfb4;padding:18px;border-radius:10px;margin:26px 0}
-    ul{padding-left:22px}li{margin:7px 0}footer{border-top:1px solid var(--line);margin-top:50px;padding-top:20px;color:var(--muted);font-size:.9rem}
-    code{color:var(--accent)}@media(max-width:560px){header{align-items:flex-start;flex-direction:column}.hero{padding-top:52px}}
-  </style>
-  <script type="application/ld+json">
-  {
-    "@context":"https://schema.org",
-    "@type":"SoftwareSourceCode",
-    "name":"UNREACHABLE",
-    "description":"An early-stage open-source Python coordinator-worker distributed-computing prototype.",
-    "codeRepository":"https://github.com/UNREACHABLE-XIQ/UNREACHABLE",
-    "programmingLanguage":"Python",
-    "runtimePlatform":"Python 3.10+",
-    "license":"https://opensource.org/licenses/MIT"
-  }
-  </script>
-</head>
-<body>
-  <div class="wrap">
-    <header><div class="brand">UNREACHABLE <span class="tag">/ XIQ RESEARCH</span></div><div class="tag">Open-source · Experimental · In development · <a href="./fa/">فارسی</a></div></header>
-    <main>
-      <section class="hero">
-        <div class="eyebrow">Distributed computing research</div>
-        <h1>The next frontier<br>of intelligent computing.</h1>
-        <p class="lead">UNREACHABLE is building toward a new computing ecosystem—bringing distributed processing, AI-assisted coordination, and research into quantum-era workloads together under one ambitious vision.</p>
-        <div class="actions">
-          <a class="btn primary" href="https://github.com/UNREACHABLE-XIQ/UNREACHABLE">Explore the source code</a>
-          <a class="btn" href="https://github.com/UNREACHABLE-XIQ/UNREACHABLE/blob/main/WHITEPAPER.md">Read the research paper</a>
-          <a class="btn" href="https://github.com/UNREACHABLE-XIQ/UNREACHABLE/blob/main/ROADMAP.md">View the roadmap</a>
-        </div>
-      </section>
-      <div class="grid">
-        <article class="card"><h3>Core 0.1 prototype</h3><p class="muted">A Python coordinator and worker demonstration that divides a deterministic task, distributes chunks, and independently checks returned results.</p></article>
-        <article class="card"><h3>Research direction</h3><p class="muted">Future work may investigate persistent task queues, secure node identity, sandboxing, benchmarks, and resource-aware scheduling.</p></article>
-        <article class="card"><h3>Open development</h3><p class="muted">Source code, technical notes, roadmap, and limitations are published for inspection and community feedback.</p></article>
-      </div>
-      <section class="card" style="border-color:#42617e;margin:28px 0;padding:26px;background:linear-gradient(145deg,#14243a,#0d1523)">
-        <div class="eyebrow">XIQ TOKEN · PLANNED PRESALE</div>
-        <h2 style="font-size:2rem;margin:8px 0 18px">A scarce digital asset at the intersection of next-generation computing research</h2>
-        <div class="grid">
-          <div><p class="muted">Planned presale price</p><h2 style="margin:0;color:#8be9fd;font-size:2.2rem">$2.60 <small style="font-size:.8rem">USDT / XIQ</small></h2></div>
-          <div><p class="muted">Exchange launch price</p><h2 style="margin:0;font-size:2.2rem">$6.00 <small style="font-size:.8rem">launch reference</small></h2></div>
-          <div><p class="muted">Fixed token supply</p><h2 style="margin:0;font-size:2.2rem">3,500,000 <small style="font-size:.8rem">XIQ</small></h2></div>
-        </div>
-        <p class="lead" style="font-size:1rem;margin-top:18px">XIQ is designed around a strictly limited supply of 3.5 million tokens. The planned early-access price is $2.60 per XIQ, with a planned $6.00 exchange launch price.</p>
-        <div class="actions"><a class="btn primary" href="https://github.com/UNREACHABLE-XIQ/UNREACHABLE">Join the XIQ early-access community</a><a class="btn" href="https://github.com/UNREACHABLE-XIQ/UNREACHABLE/blob/main/WHITEPAPER.md">Explore the vision</a></div>
-      </section>
-      <section class="card"><h2>Why XIQ stands out</h2><div class="grid"><article><h3>Only 3.5 million</h3><p class="muted">A deliberately limited, fixed total supply.</p></article><article><h3>$2.60 early-access price</h3><p class="muted">Planned initial presale price per XIQ.</p></article><article><h3>$6.00 target</h3><p class="muted">The planned exchange launch price.</p></article></div><p class="muted">XIQ presale launch information and participation details will be published through the official project channels.</p><a class="btn primary" href="https://github.com/UNREACHABLE-XIQ/UNREACHABLE">Follow XIQ launch updates</a></section><h2>What works today</h2>
-      <ul>
-        <li>A coordinator splits a deterministic workload into tasks.</li>
-        <li>Worker processes request tasks and return results.</li>
-        <li>The coordinator independently recomputes the demonstration result before accepting it.</li>
-        <li>Multiple workers can connect to one coordinator on a trusted network.</li>
-      </ul>
-      <h2>Explore the project</h2>
-      <div class="grid">
-        <article class="card"><h3><a href="https://github.com/UNREACHABLE-XIQ/UNREACHABLE/blob/main/TECHNICAL_ARCHITECTURE.md">Technical architecture</a></h3><p class="muted">Current design and system boundaries.</p></article>
-        <article class="card"><h3><a href="https://github.com/UNREACHABLE-XIQ/UNREACHABLE/blob/main/CORE_ENGINE.md">Core engine</a></h3><p class="muted">Implementation notes for the prototype.</p></article>
-        <article class="card"><h3><a href="https://github.com/UNREACHABLE-XIQ/UNREACHABLE/blob/main/WHITEPAPER.md">Whitepaper</a></h3><p class="muted">Research proposal and disclosed limitations.</p></article>
-      </div>
-      <h2>Research topics</h2>
-      <p><a href="./fa/">مطالعه نسخه فارسی سایت و موضوعات ارز هوش مصنوعی و توکن کوانتوم</a></p>
-      <p class="muted">Explore focused introductions to the project's three main research directions. Each page distinguishes current prototype capabilities from future research goals.</p>
-      <div class="grid">
-        <article class="card"><h3><a href="./distributed-computing/">Distributed computing</a></h3><p class="muted">Coordinator-worker architecture, task distribution, result verification, and current prototype limits.</p></article>
-        <article class="card"><h3><a href="./ai-computing/">AI-assisted computing</a></h3><p class="muted">Research into resource-aware scheduling, workload prediction, and intelligent coordination.</p></article>
-        <article class="card"><h3><a href="./quantum-computing/">Quantum computing research</a></h3><p class="muted">How distributed classical computing may support simulation, decoding, and hybrid research workflows.</p></article>
-      </div>
-      <h2>Contribute</h2>
-      <p class="muted">Review the code, reproduce the local demonstration, report issues, and propose measurable engineering improvements through the public repository.</p>
-      <p><a href="https://github.com/UNREACHABLE-XIQ/UNREACHABLE/issues">Open issues</a> · <a href="https://github.com/UNREACHABLE-XIQ/UNREACHABLE">GitHub repository</a></p>
-    </main>
-    <footer>UNREACHABLE is experimental open-source software. Research proposals and future milestones are not claims of completed functionality or investment promises.</footer>
-  </div>
-</body>
-</html>
+<meta name="google-site-verification" content="RaEeKI8-pkcX0cQ36m_EuV9jX34BNbcFeIFAx0S7SI8">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://unreachable-xiq.github.io/UNREACHABLE/">
+<title>UNREACHABLE XIQ — AI, Distributed & Quantum Computing</title>
+<meta name="description" content="UNREACHABLE explores intelligent distributed computing, AI workload orchestration, high-performance computing and hybrid quantum-classical systems. Discover the XIQ digital asset and its fixed supply.">
+<meta name="keywords" content="XIQ, UNREACHABLE, AI computing, distributed computing, quantum computing, GPU orchestration, hybrid computing, parallel processing, quantum-classical computing">
+<meta name="robots" content="index,follow"><meta property="og:type" content="website"><meta property="og:title" content="UNREACHABLE XIQ — The Next Computing Frontier"><meta property="og:description" content="AI, distributed processing and quantum-era computing research."><meta property="og:url" content="https://unreachable-xiq.github.io/UNREACHABLE/"><meta name="theme-color" content="#080b12">
+<style>
+:root{color-scheme:dark;--bg:#080b12;--panel:#101827;--line:#26344a;--text:#edf3ff;--muted:#a7b4c9;--accent:#8be9fd}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#172d4a 0,transparent 48%),var(--bg);color:var(--text);font:16px/1.75 system-ui,-apple-system,Segoe UI,sans-serif}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:1080px;margin:auto;padding:26px 22px 70px}header{display:flex;justify-content:space-between;gap:18px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0 22px}.brand{font-weight:850;letter-spacing:.16em}.tag,.muted{color:var(--muted)}.tag{font-size:.88rem}.hero{padding:78px 0 48px}.eyebrow{color:var(--accent);letter-spacing:.16em;text-transform:uppercase;font-size:.78rem;font-weight:750}h1{font-size:clamp(2.7rem,8vw,5.5rem);line-height:1.04;letter-spacing:-.055em;margin:14px 0 22px}.lead{font-size:1.2rem;color:#c4d0e2;max-width:820px}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.btn{display:inline-block;padding:11px 17px;border:1px solid var(--line);border-radius:8px;background:#132238;font-weight:650}.btn.primary{background:var(--accent);color:#071018;border-color:var(--accent)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:22px 0 34px}.card{background:linear-gradient(145deg,#142238,#0c1421);border:1px solid var(--line);border-radius:13px;padding:21px}.token{border-color:#42617e;margin:28px 0;padding:28px;background:linear-gradient(145deg,#183451,#0d1523)}h2{font-size:1.7rem;letter-spacing:-.025em;margin:42px 0 12px}h3{margin:0 0 8px}ul{padding-left:22px}li{margin:7px 0}.price{font-size:2.25rem;margin:0;color:var(--accent)}footer{border-top:1px solid var(--line);margin-top:50px;padding-top:20px;color:var(--muted);font-size:.9rem}@media(max-width:560px){header{align-items:flex-start;flex-direction:column}.hero{padding-top:52px}}
+</style></head>
+<body><div class="wrap">
+<header><div class="brand">UNREACHABLE <span class="tag">/ XIQ</span></div><div class="tag">AI · Distributed Systems · Quantum Research · <a href="./fa/">فارسی</a></div></header>
+<main>
+<section class="hero"><div class="eyebrow">A new era of intelligent computing</div><h1>Powering the frontier<br>of intelligent computation.</h1>
+<p class="lead">UNREACHABLE brings together the most exciting directions in next-generation computing: distributed processing, artificial intelligence, high-performance computing and the emerging world of quantum technologies. Its long-term vision is an intelligent compute ecosystem in which diverse computing resources can work together.</p>
+<div class="actions"><a class="btn primary" href="https://github.com/UNREACHABLE-XIQ/UNREACHABLE">Explore the project</a><a class="btn" href="https://github.com/UNREACHABLE-XIQ/UNREACHABLE/blob/main/WHITEPAPER.md">Read the whitepaper</a><a class="btn" href="https://github.com/UNREACHABLE-XIQ/UNREACHABLE/blob/main/ROADMAP.md">Technology roadmap</a></div></section>
+<section class="card token"><div class="eyebrow">XIQ DIGITAL TOKEN</div><h2 style="margin:8px 0 18px">A fixed-supply digital asset for a bold computing vision</h2><div class="grid">
+<div><p class="muted">Planned presale price</p><p class="price">$2.60 <small>USDT / XIQ</small></p></div>
+<div><p class="muted">Planned exchange launch price</p><p class="price">$6.00 <small>/ XIQ</small></p></div>
+<div><p class="muted">Fixed total supply</p><p class="price">3,500,000 <small>XIQ</small></p></div></div>
+<p class="lead" style="font-size:1rem">XIQ has a fixed total supply of 3,500,000 tokens. The project’s planned initial presale price is $2.60 per XIQ, with a planned exchange launch price of $6.00.</p>
+<div class="actions"><a class="btn primary" href="https://github.com/UNREACHABLE-XIQ/UNREACHABLE">Follow XIQ project updates</a><a class="btn" href="https://github.com/UNREACHABLE-XIQ/UNREACHABLE/blob/main/WHITEPAPER.md">XIQ & technology vision</a></div></section>
+<h2>Technology vision</h2><p class="lead">The project explores how computing power, intelligent software and specialized hardware can be coordinated as one flexible system.</p>
+<div class="grid">
+<article class="card"><h3>Artificial intelligence</h3><p class="muted">AI systems rely on efficient training and inference pipelines. Research areas include workload classification, predictive scheduling, model-serving orchestration, data pipelines and allocating compute resources according to latency, throughput and energy requirements.</p></article>
+<article class="card"><h3>Distributed computing</h3><p class="muted">A large computation can be divided into smaller tasks and assigned to multiple worker nodes. A coordinator manages task queues, node availability, task assignment, result collection and independent verification.</p></article>
+<article class="card"><h3>Quantum computing</h3><p class="muted">Quantum processors use qubits, superposition, interference and entanglement to address selected computational problems. Research directions include quantum algorithms, circuit simulation, error correction, quantum networking and integration with classical systems.</p></article>
+<article class="card"><h3>Hybrid quantum-classical systems</h3><p class="muted">Hybrid workflows combine classical CPUs and GPUs with quantum processing units. Classical computers can prepare inputs, optimize parameters, coordinate circuits and analyze outputs while quantum processors execute selected subroutines.</p></article>
+<article class="card"><h3>High-performance computing</h3><p class="muted">Parallel processing, GPU acceleration, memory hierarchy, interconnect bandwidth and load balancing are core factors in scaling compute-intensive applications.</p></article>
+<article class="card"><h3>Intelligent orchestration</h3><p class="muted">A future orchestration layer can evaluate task size, hardware capabilities, queue depth, estimated execution time and energy cost to select suitable compute resources.</p></article></div>
+<h2>Scientific foundations</h2><div class="grid">
+<article class="card"><h3>Parallelism and task decomposition</h3><p class="muted">Independent workloads can be partitioned into smaller units, processed concurrently and recombined. Amdahl’s law describes the impact of serial work on maximum parallel speedup; communication overhead and synchronization also shape real performance.</p></article>
+<article class="card"><h3>Scheduling and load balancing</h3><p class="muted">Schedulers assign work using node capacity, queue length, task priority and expected runtime. Dynamic scheduling can redistribute tasks as system conditions change.</p></article>
+<article class="card"><h3>Fault tolerance and verification</h3><p class="muted">Retries, checkpoints, redundant execution and result validation help distributed systems handle worker failures and inconsistent outputs.</p></article>
+<article class="card"><h3>Quantum information</h3><p class="muted">Qubits are described by quantum states. Quantum gates transform states, measurement produces classical outcomes, and entanglement creates correlations that have no direct classical equivalent.</p></article>
+<article class="card"><h3>Quantum error correction</h3><p class="muted">Quantum error-correcting codes encode logical information across multiple physical qubits. Syndrome measurements help identify error patterns while protecting encoded quantum information.</p></article>
+<article class="card"><h3>Post-quantum cryptography</h3><p class="muted">Post-quantum cryptography studies classical cryptographic algorithms designed to resist attacks from both classical and future quantum computers. It is an important research area for long-term digital security.</p></article></div>
+<h2>Project architecture</h2><div class="grid">
+<article class="card"><h3>Coordinator</h3><p class="muted">Receives a workload, divides it into tasks, tracks execution and combines validated results.</p></article>
+<article class="card"><h3>Worker nodes</h3><p class="muted">Independent processes or machines execute assigned tasks and return their outputs.</p></article>
+<article class="card"><h3>Resource scheduler</h3><p class="muted">A planned research layer for matching tasks to available compute capacity and performance requirements.</p></article>
+<article class="card"><h3>AI orchestration layer</h3><p class="muted">A research direction for predictive workload analysis and adaptive resource coordination.</p></article></div>
+<h2>Current prototype</h2><ul><li>A Python coordinator divides a deterministic workload into tasks.</li><li>Worker processes request tasks and return computed results.</li><li>The coordinator independently recomputes the demonstration result before accepting it.</li><li>Multiple workers can connect to one coordinator on a trusted network.</li></ul>
+<h2>Explore the research</h2><div class="grid">
+<article class="card"><h3><a href="./distributed-computing/">Distributed computing</a></h3><p class="muted">Task distribution, worker coordination and result verification.</p></article>
+<article class="card"><h3><a href="./ai-computing/">AI computing</a></h3><p class="muted">Intelligent scheduling, workload analysis and compute orchestration.</p></article>
+<article class="card"><h3><a href="./quantum-computing/">Quantum computing</a></h3><p class="muted">Quantum information, algorithms and hybrid computing concepts.</p></article></div>
+<h2>Open development</h2><p class="muted">Explore the source code, technical architecture, research paper and roadmap. The project welcomes technical discussion and community contributions.</p><p><a href="https://github.com/UNREACHABLE-XIQ/UNREACHABLE">GitHub repository</a> · <a href="https://github.com/UNREACHABLE-XIQ/UNREACHABLE/issues">Technical discussions</a></p>
+</main><footer>UNREACHABLE XIQ — Exploring the future of intelligent, distributed and quantum-era computing.</footer>
+</div></body></html>
