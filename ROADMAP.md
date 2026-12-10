@@ -1,3 +1,5 @@
+> **Roadmap status:** Every phase below is planned work unless a milestone is explicitly marked completed with a public implementation, tests, and evidence. Roadmap entries are not delivery guarantees. The current release is an educational Python coordinator/worker prototype only; see README.md for implemented capabilities and limitations. XIQ is not deployed and has no live contract or exchange listing.
+
 UNREACHABLE
 
 Official Development Roadmap
