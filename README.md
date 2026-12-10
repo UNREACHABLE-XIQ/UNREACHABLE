@@ -1,68 +1,97 @@
-UNREACHABLE
+# UNREACHABLE Core 0.1
 
-Beyond the Limits of Computation
+A first runnable prototype of a coordinator/worker distributed-computing system.
+It uses only the Python standard library.
 
-AI-Assisted Quantum Computing & Distributed Computation Research
+## What it demonstrates
 
----
+- A coordinator splits a deterministic workload into tasks.
+- Worker processes request tasks and execute them.
+- Workers submit results with a SHA-256 integrity digest.
+- The coordinator independently recomputes each answer before accepting it.
+- Multiple workers can connect to one coordinator.
 
-THE MISSION
+**Important:** This is an educational LAN prototype, not a production network.
+It uses HTTP, has no TLS, persistent database, robust lease/heartbeat recovery,
+sandboxing, or production-grade identity management. Do not expose it to the
+public internet or run untrusted tasks. Use only computers and networks you
+control. The SHA-256 digest detects accidental changes; correctness is checked
+by independently recomputing this specific task.
 
-UNREACHABLE is an independent research initiative exploring the intersection of Artificial Intelligence, Quantum Computing, and Distributed Computation.
+## Requirements
 
-Our mission is to investigate how intelligent algorithms and distributed computational resources can help address complex computational challenges.
+- Python 3.10 or newer
+- No third-party packages
 
-CORE RESEARCH
+## 1. Set a shared development token
 
-- AI-Assisted Quantum Error Correction
-- Autonomous Quantum Control
-- Real-Time Quantum Decoding
-- Distributed Computing Architectures
-- Quantum Computing Simulation
-- Future Cryptographic Challenges
+Choose a long random token and set it on the coordinator and every worker.
 
-RESEARCH ROADMAP
+Linux/macOS:
+```bash
+export XIQ_NODE_TOKEN='replace-with-a-long-random-secret'
+```
 
-PHASE I — THE QUANTUM ERROR PROBLEM
+Windows PowerShell:
+```powershell
+$env:XIQ_NODE_TOKEN = "replace-with-a-long-random-secret"
+```
 
-Research into quantum noise, computational errors, and system reliability.
+## 2. Start the coordinator
 
-PHASE II — INTELLIGENT ERROR CORRECTION
+On the computer acting as the coordinator:
+```bash
+python coordinator.py --host 0.0.0.0 --port 8765
+```
 
-Investigating AI-assisted methods for quantum error detection and correction.
+Allow inbound TCP port 8765 only on your trusted private network.
+Find the coordinator's private LAN IP from that computer's network settings.
 
-PHASE III — AUTONOMOUS QUANTUM CONTROL
+## 3. Start one or more workers
 
-Exploring adaptive AI systems for quantum operations.
+On each worker computer, set the same `XIQ_NODE_TOKEN`, then run:
+```bash
+python worker.py --coordinator http://COORDINATOR_LAN_IP:8765
+```
 
-PHASE IV — DISTRIBUTED COMPUTATION
+Replace `COORDINATOR_LAN_IP` with the coordinator's private LAN IP.
 
-Investigating distributed computational architectures for complex workloads.
+## 4. Submit a test workload
 
-PHASE V — SIMULATION & VALIDATION
+Open a second terminal on the coordinator computer. Set the same token, then run:
 
-Developing reproducible simulations and evaluating research results.
+Linux/macOS:
+```bash
+curl -X POST http://127.0.0.1:8765/task \
+  -H "Authorization: Bearer $XIQ_NODE_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"start":0,"stop":1000000,"chunk_size":100000}'
+```
 
-PHASE VI — OPEN RESEARCH ECOSYSTEM
+Windows PowerShell:
+```powershell
+$headers = @{ Authorization = "Bearer $env:XIQ_NODE_TOKEN" }
+$body = '{"start":0,"stop":1000000,"chunk_size":100000}'
+Invoke-RestMethod -Uri http://127.0.0.1:8765/task -Method Post -Headers $headers -ContentType "application/json" -Body $body
+```
 
-Publishing research, code, experiments, and technical documentation.
+The coordinator console shows task requests and result submissions. Worker consoles
+show the tasks they execute. The coordinator verifies each result.
 
-TOKEN INFORMATION
+## Current limitations
 
-- Project: UNREACHABLE
-- Planned Network: TRON
-- Planned Standard: TRC20
-- Proposed Maximum Supply: 3,500,000 tokens
-- Supply Model: Fixed Supply
+- Only the `sum_squares` demonstration task is supported.
+- Task state is held in memory and is lost when the coordinator stops.
+- A worker crash after claiming a task can leave it marked as running until restart.
+- HTTP bearer-token authentication is not encrypted; use only on a trusted LAN.
+- No automatic node discovery, AI scheduler, GPU execution, quantum hardware, or token integration is implemented.
+- This prototype does not mine cryptocurrency or generate XIQ tokens.
 
-Token deployment and public sale have not yet been completed.
+## Next engineering steps
 
-TRANSPARENCY
-
-Research claims, technical milestones, token allocation, and financial arrangements must be documented and independently verifiable.
-
----
-
-UNREACHABLE
-
-The limits are not the destination.
+1. Add task leases and automatic re-queue after worker timeout.
+2. Add persistent task storage.
+3. Add TLS and per-node cryptographic identities.
+4. Add sandboxed, allow-listed task types.
+5. Add benchmarks and resource-aware scheduling.
+6. Add automated tests and reproducible performance reports.
