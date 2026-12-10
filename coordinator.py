@@ -10,8 +10,8 @@ import argparse, json, os, secrets, threading, time, uuid, hashlib
 
 TASKS = {}
 LOCK = threading.Lock()
-TOKEN = os.environ.get("XIQ_NODE_TOKEN", "change-this-development-token")
-HOST = "0.0.0.0"
+TOKEN = os.environ.get("XIQ_NODE_TOKEN")
+HOST = "127.0.0.1"
 
 def sha256_text(value):
     return hashlib.sha256(value.encode("utf-8")).hexdigest()
@@ -73,7 +73,7 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/task":
             try:
                 start, stop, chunk_size = int(payload["start"]), int(payload["stop"]), int(payload.get("chunk_size", 10000))
-                if start < 0 or stop <= start or stop > 10**12 or not 1 <= chunk_size <= 10**7:
+                if start < 0 or stop <= start or stop > 10**12 or not 1 <= chunk_size <= 10**7 or len(chunks) > 1000:
                     raise ValueError()
             except Exception:
                 return self.send_json(400, {"error": "require 0 <= start < stop <= 1e12 and chunk_size 1..1e7"})
@@ -123,6 +123,10 @@ def main():
     parser.add_argument("--host", default=HOST)
     parser.add_argument("--port", type=int, default=8765)
     args = parser.parse_args()
+    if not TOKEN or len(TOKEN) < 32:
+        parser.error("Set XIQ_NODE_TOKEN to a random secret of at least 32 characters.")
+    if args.host not in ("127.0.0.1", "localhost"):
+        print("WARNING: This prototype uses plain HTTP. Bind only on a trusted, isolated LAN; never expose it to the public internet.")
     print(f"UNREACHABLE Core 0.1 coordinator on http://{args.host}:{args.port}")
     print("Development token is configured through XIQ_NODE_TOKEN.")
     ThreadingHTTPServer((args.host, args.port), Handler).serve_forever()
