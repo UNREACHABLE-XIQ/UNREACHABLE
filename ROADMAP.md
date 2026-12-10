@@ -170,8 +170,10 @@ UNREACHABLE follows these principles:
 
 Token: XIQ
 Maximum Supply: 3,500,000
-Network: TRON
-Standard: TRC-20 (planned)
+Network: BNB Smart Chain
+Standard: BEP-20 (planned)
+Reference sale price: 2.60 USDT per XIQ (website reference only; not an on-chain token-contract parameter)
+Contract status: Not yet deployed
 
 The intended token design has a fixed maximum supply of 3,500,000 XIQ.
 
