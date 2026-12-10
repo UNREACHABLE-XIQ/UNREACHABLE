@@ -60,4 +60,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://unreachable-xiq.github.io/UNREACHABLE/project-status/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://unreachable-xiq.github.io/UNREACHABLE/project-status/"/>
   </url>
+  <url><loc>https://unreachable-xiq.github.io/UNREACHABLE/limited-supply-tokens/</loc><xhtml:link rel="alternate" hreflang="en" href="https://unreachable-xiq.github.io/UNREACHABLE/limited-supply-tokens/"/><xhtml:link rel="alternate" hreflang="fa" href="https://unreachable-xiq.github.io/UNREACHABLE/fa/limited-supply-tokens/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://unreachable-xiq.github.io/UNREACHABLE/limited-supply-tokens/"/></url>
+  <url><loc>https://unreachable-xiq.github.io/UNREACHABLE/fa/limited-supply-tokens/</loc><xhtml:link rel="alternate" hreflang="fa" href="https://unreachable-xiq.github.io/UNREACHABLE/fa/limited-supply-tokens/"/><xhtml:link rel="alternate" hreflang="en" href="https://unreachable-xiq.github.io/UNREACHABLE/limited-supply-tokens/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://unreachable-xiq.github.io/UNREACHABLE/limited-supply-tokens/"/></url>
 </urlset>
