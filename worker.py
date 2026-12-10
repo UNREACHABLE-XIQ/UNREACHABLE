@@ -3,6 +3,8 @@
 import argparse, hashlib, json, os, time
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
+from urllib.parse import urlsplit
+import ipaddress
 
 TOKEN = os.environ.get("XIQ_NODE_TOKEN")
 
@@ -36,11 +38,23 @@ def main():
     p.add_argument("--coordinator", required=True, help="Example: http://192.168.1.10:8765")
     p.add_argument("--poll", type=float, default=2.0)
     args = p.parse_args()
+    if args.poll <= 0:
+        p.error('--poll must be greater than zero.')
     if not TOKEN or len(TOKEN) < 32:
         p.error("Set XIQ_NODE_TOKEN to the same random secret of at least 32 characters used by the coordinator.")
     base = args.coordinator.rstrip("/")
-    if base.startswith("http://") and not any(host in base for host in ("127.0.0.1", "localhost", "192.168.", "10.", "172.16.", "172.17.", "172.18.", "172.19.", "172.20.", "172.21.", "172.22.", "172.23.", "172.24.", "172.25.", "172.26.", "172.27.", "172.28.", "172.29.", "172.30.", "172.31.")):
-        p.error("Plain HTTP is allowed only for localhost or a private LAN address. Use HTTPS for other networks.")
+    parsed = urlsplit(base)
+    if parsed.scheme not in ("http", "https") or not parsed.hostname:
+        p.error("Coordinator URL must use http:// or https:// and include a hostname.")
+    if parsed.scheme == "http":
+        host = parsed.hostname.lower()
+        try:
+            ip = ipaddress.ip_address(host)
+            private_host = ip.is_private or ip.is_loopback
+        except ValueError:
+            private_host = host == "localhost"
+        if not private_host:
+            p.error("Plain HTTP is allowed only for localhost or a private LAN IP. Use HTTPS for other networks.")
     print("UNREACHABLE worker started; waiting for tasks.")
     while True:
         try:
