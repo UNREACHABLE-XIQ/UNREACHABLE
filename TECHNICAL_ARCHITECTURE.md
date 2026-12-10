@@ -377,9 +377,10 @@ XIQ is the proposed digital token associated with the UNREACHABLE project.
 Parameter| Specification
 Token| XIQ
 Maximum Supply| 3,500,000
-Network| TRON
-Standard| TRC-20
+Network| BNB Smart Chain
+Standard| BEP-20
 Supply Model| Fixed maximum supply intended
+Reference Sale Price| 2.60 USDT per XIQ (website reference only; not encoded in the token contract)
 Contract Status| Not yet deployed
 
 The intended token model establishes a maximum supply of 3,500,000 XIQ.
