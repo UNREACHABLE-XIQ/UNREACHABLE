@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UNREACHABLE Project Status & XIQ Token | Development Report</title>
+<meta name="description" content="The current UNREACHABLE prototype, working features, limitations, development roadmap and factual XIQ token status.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://unreachable-xiq.github.io/UNREACHABLE/project-status/">
+<link rel="alternate" hreflang="en" href="https://unreachable-xiq.github.io/UNREACHABLE/project-status/">
+<link rel="alternate" hreflang="fa" href="https://unreachable-xiq.github.io/UNREACHABLE/fa/project-status/">
+<link rel="alternate" hreflang="x-default" href="https://unreachable-xiq.github.io/UNREACHABLE/project-status/">
+<meta property="og:type" content="website"><meta property="og:title" content="UNREACHABLE Project Status & XIQ"><meta property="og:description" content="A transparent report on the current prototype, planned research and token status.">
+<style>
+:root{color-scheme:dark;--bg:#050914;--panel:#101b2b;--line:#29415d;--text:#edf5ff;--muted:#aabbd0;--accent:#8be9fd}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#173a59,var(--bg) 65%);color:var(--text);font:16px/1.8 system-ui,sans-serif}a{color:var(--accent);text-decoration:none}.wrap{max-width:1000px;margin:auto;padding:24px 20px 65px}header,footer{border-bottom:1px solid var(--line);padding:12px 0 20px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.brand{font-weight:850;letter-spacing:.12em}.eyebrow{color:var(--accent);font-weight:800;margin-top:28px}h1{font-size:clamp(2.2rem,5vw,3.8rem);line-height:1.2;margin:8px 0 14px}h2{font-size:1.6rem;margin:36px 0 12px}h3{margin:0 0 8px}.lead{font-size:1.12rem;color:#d1deef}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.card{background:linear-gradient(145deg,#142238,#0c1421);border:1px solid var(--line);border-radius:14px;padding:19px;margin:12px 0}.pill{display:inline-block;border:1px solid #42617e;border-radius:30px;padding:3px 12px;color:#8be9fd;font-size:.88rem}.warning{border-color:#795b32;background:linear-gradient(145deg,#302515,#171725)}.good{color:#9de8c2}.todo{color:#f2cf8a}li{margin:7px 0}.actions{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}.btn{display:inline-block;padding:10px 15px;border:1px solid var(--line);border-radius:9px;background:#132238}small{color:var(--muted)}footer{border-top:1px solid var(--line);border-bottom:0;margin-top:42px;color:var(--muted)}@media(max-width:560px){.wrap{padding:15px}}
+</style></head><body><div class="wrap">
+<header><a class="brand" href="https://unreachable-xiq.github.io/UNREACHABLE/">UNREACHABLE / XIQ</a><a href="https://unreachable-xiq.github.io/UNREACHABLE/fa/project-status/">فارسی</a></header>
+<main>
+<div class="eyebrow">Official development report · Last reviewed: 10 December 2026</div>
+<h1>UNREACHABLE Project Status</h1>
+<p class="lead">This page is the primary place to review project progress. It separates working features, experimental limitations, future research plans and the current status of the proposed XIQ token.</p>
+<section class="card"><span class="pill">Current stage: educational prototype</span><h2 style="margin-top:12px">At a glance</h2><p>UNREACHABLE is an early-stage open-source research project. The current release is a limited Python demonstration that splits one specific computation between a coordinator and worker processes. It is not yet a public compute network, compute marketplace or production-ready commercial service.</p></section>
+<h2>What currently works in the prototype</h2>
+<div class="grid">
+<article class="card"><h3 class="good">Coordinator and workers</h3><p>The coordinator divides a demonstration computation into smaller tasks; worker processes request and execute those tasks.</p></article>
+<article class="card"><h3 class="good">Result checking</h3><p>Workers return results with a SHA-256 digest. The coordinator independently recomputes this specific demonstration result before accepting it.</p></article>
+<article class="card"><h3 class="good">Multiple workers</h3><p>Multiple workers can connect to one coordinator on a trusted private network.</p></article>
+<article class="card"><h3 class="good">Current technology</h3><p>The prototype uses Python 3.10 or newer and no third-party packages. It supports only the demonstration task named sum_squares.</p></article>
+</div>
+<section class="card warning"><h2 style="margin-top:0">Important limitations</h2><ul><li>This prototype is for experiments on a trusted private network and computers you control. Do not expose it to the public internet.</li><li>The current implementation uses HTTP and does not include TLS, persistent task storage, robust automatic worker-failure recovery, sandboxing or production-grade identity management.</li><li>This release does not provide a public compute marketplace, mine cryptocurrency or generate tokens.</li></ul></section>
+<h2>What has not been built yet?</h2>
+<div class="grid">
+<article class="card"><h3 class="todo">AI-assisted scheduling</h3><p>Machine-learning models, intelligent scheduling and automated resource allocation are not implemented.</p></article>
+<article class="card"><h3 class="todo">GPU and general workloads</h3><p>GPU execution, general-purpose task support and reproducible performance benchmarks are not available in the current release.</p></article>
+<article class="card"><h3 class="todo">Quantum computing</h3><p>Quantum hardware connections, circuit simulation and quantum error correction are not available; they remain future research topics.</p></article>
+<article class="card"><h3 class="todo">Secure production network</h3><p>Cryptographic node identities, TLS, isolated execution and robust recovery must be developed and tested before any public network.</p></article>
+</div>
+<h2>Development roadmap</h2>
+<p class="muted">These are planned objectives, not completed capabilities or delivery-date commitments. A milestone will be marked complete only after implementation, testing and publication of supporting evidence.</p>
+<div class="grid">
+<article class="card"><h3>1. Foundation and research</h3><p>Architecture, prototype, security requirements and measurement criteria.</p><span class="pill">Limited prototype exists</span></article>
+<article class="card"><h3>2. AI layer</h3><p>Research into predictive scheduling, resource allocation and anomaly detection.</p><span class="pill">Planned</span></article>
+<article class="card"><h3>3. Distributed network</h3><p>Node registration, task distribution, resource monitoring and failure recovery.</p><span class="pill">Planned</span></article>
+<article class="card"><h3>4. Quantum research</h3><p>Circuit simulation, noise analysis and hybrid classical–quantum workflows.</p><span class="pill">Planned</span></article>
+<article class="card"><h3>5. Post-quantum security</h3><p>Study of cryptographic algorithms designed to resist future quantum-computing threats.</p><span class="pill">Planned</span></article>
+<article class="card"><h3>6–7. Hardware and ecosystem</h3><p>Explore experimental quantum-platform integration and technical community participation, subject to feasibility and test results.</p><span class="pill">Planned</span></article>
+</div>
+<h2>XIQ token status</h2>
+<section class="card"><p><span class="pill">Status: not launched</span></p><div class="grid">
+<div><small>Proposed ticker</small><h3>XIQ</h3></div><div><small>Proposed maximum supply</small><h3>3,500,000 units</h3></div><div><small>Proposed initial price in plan</small><h3>2.60 USDT</h3></div><div><small>Previously stated target price</small><h3>6 USDT</h3></div></div>
+<ul><li>Until a smart contract is deployed, the proposed supply has not been created or enforced on-chain.</li><li>There is no deployed XIQ contract, verifiable contract address, liquidity pool or exchange listing.</li><li>The prices above are proposal figures only; they are not market prices and do not guarantee future value or profit.</li><li>The final token network and standard must be formally confirmed before deployment. BNB Smart Chain mentioned on an earlier payment form does not by itself establish the token's blockchain.</li></ul></section>
+<section class="card warning"><h2 style="margin-top:0">Payment notice</h2><p><strong>Do not send payment to purchase XIQ at this time.</strong> There is no active public sale and no deployed on-chain token to deliver. Any earlier form or payment address must not be treated as an active sale or a guarantee of receiving tokens.</p></section>
+<h2>Frequently asked questions</h2>
+<div class="card"><h3>Is a public compute network live?</h3><p>No. Only a limited educational prototype for private-network testing exists.</p><h3>Are AI or quantum integrations operational?</h3><p>No. They are planned research directions and have not been implemented.</p><h3>Can I buy or trade XIQ?</h3><p>No. There is no deployed contract or active public sale.</p><h3>When will future features launch?</h3><p>No fixed dates are announced. Features will be described as complete only after implementation, testing and documentation.</p></div>
+<h2>Explore the research</h2>
+<div class="actions"><a class="btn" href="https://unreachable-xiq.github.io/UNREACHABLE/distributed-computing/">Distributed computing</a><a class="btn" href="https://unreachable-xiq.github.io/UNREACHABLE/ai-computing/">AI research</a><a class="btn" href="https://unreachable-xiq.github.io/UNREACHABLE/quantum-computing/">Quantum research</a><a class="btn" href="https://github.com/UNREACHABLE-XIQ/UNREACHABLE">Source code on GitHub</a></div>
+</main><footer><span>UNREACHABLE / XIQ · Project status report</span><span>Technical information, not investment advice.</span></footer></div></body></html>
