@@ -17,4 +17,6 @@ document.getElementById('amount').addEventListener('input',total);
 document.getElementById('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('0xac05aaa3Fc1a3a9bf623E1442482CF4223c325b6');say(T.copyok)}catch(e){say('0xac05aaa3Fc1a3a9bf623E1442482CF4223c325b6')}});
 document.getElementById('order-form').addEventListener('submit',async e=>{e.preventDefault();const amount=Number(document.getElementById('amount').value),tx_hash=document.getElementById('tx').value.trim(),recipient_wallet=document.getElementById('wallet-input').value.trim();if(!Number.isFinite(amount)||amount<=0||amount>available){say(T.bad);return}const b=document.getElementById('submit');b.disabled=true;try{const {error}=await client.from('xiq_orders').insert({amount,tx_hash,recipient_wallet});if(error)throw error;say(T.success);e.target.reset();total();await loadInventory()}catch(err){say(T.error+(err.message||'Could not submit request.'))}finally{b.disabled=false}});
 loadInventory();
-</script></body></html>
+</script>
+<script src="./language-switcher.js"></script>
+</body></html>
