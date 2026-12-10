@@ -73,7 +73,7 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/task":
             try:
                 start, stop, chunk_size = int(payload["start"]), int(payload["stop"]), int(payload.get("chunk_size", 10000))
-                if start < 0 or stop <= start or stop > 10**12 or not 1 <= chunk_size <= 10**7 or len(chunks) > 1000:
+                if start < 0 or stop <= start or stop > 10**12 or not 1 <= chunk_size <= 10**7 or ((stop - start + chunk_size - 1) // chunk_size) > 1000:
                     raise ValueError()
             except Exception:
                 return self.send_json(400, {"error": "require 0 <= start < stop <= 1e12 and chunk_size 1..1e7"})
