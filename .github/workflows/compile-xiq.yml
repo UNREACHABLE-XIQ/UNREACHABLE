@@ -1,9 +1,10 @@
-name: Compile XIQ contract
+name: Compile and test XIQ contract
 
 on:
   push:
     paths:
       - "contracts/XIQ.sol"
+      - "scripts/test-xiq-local.js"
       - ".github/workflows/compile-xiq.yml"
   workflow_dispatch:
 
@@ -11,7 +12,7 @@ permissions:
   contents: read
 
 jobs:
-  compile:
+  compile-and-test:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -22,14 +23,17 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Install exact Solidity compiler
-        run: npm install --no-save solc@0.8.20
+      - name: Install compiler and local EVM test dependencies
+        run: npm install --no-save solc@0.8.20 ethers@6 ganache@7
 
       - name: Compile XIQ
         run: |
           mkdir -p build
           npx solcjs --version
           npx solcjs --optimize --optimize-runs 200 --bin --abi --output-dir build contracts/XIQ.sol
+
+      - name: Test XIQ on a temporary local blockchain
+        run: node scripts/test-xiq-local.js
 
       - name: Upload compilation artifacts
         uses: actions/upload-artifact@v4
