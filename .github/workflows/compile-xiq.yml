@@ -1,10 +1,12 @@
-name: Compile and test XIQ contract
+name: Compile and test XIQ contracts
 
 on:
   push:
     paths:
       - "contracts/XIQ.sol"
+      - "contracts/XIQSale.sol"
       - "scripts/test-xiq-local.js"
+      - "scripts/test-xiq-sale-local.js"
       - ".github/workflows/compile-xiq.yml"
   workflow_dispatch:
 
@@ -26,14 +28,17 @@ jobs:
       - name: Install compiler and local EVM test dependencies
         run: npm install --no-save solc@0.8.20 ethers@6 ganache@7
 
-      - name: Compile XIQ
+      - name: Compile XIQ and XIQSale
         run: |
           mkdir -p build
           npx solcjs --version
-          npx solcjs --optimize --optimize-runs 200 --bin --abi --output-dir build contracts/XIQ.sol
+          npx solcjs --optimize --optimize-runs 200 --bin --abi --output-dir build contracts/XIQ.sol contracts/XIQSale.sol
 
-      - name: Test XIQ on a temporary local blockchain
+      - name: Test XIQ token on a temporary local blockchain
         run: node scripts/test-xiq-local.js
+
+      - name: Test fixed-price USDT sale on a temporary local blockchain
+        run: node scripts/test-xiq-sale-local.js
 
       - name: Upload compilation artifacts
         uses: actions/upload-artifact@v4
